@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Global Economic Growth Dashboard 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="background-orb orb-a"></div>
+  <div class="background-orb orb-b"></div>
+
+  <header class="hero container">
+    <p class="kicker">Global Growth Pulse</p>
+    <h1>Who Is Powering Global Economic Growth In 2026?</h1>
+    <p class="subtitle">
+      Live-style dashboard based on Visual Capitalist's analysis of IMF World Economic Outlook data (October 2025 release, as-of January 2026).
+    </p>
+    <div class="live-meta">
+      <span class="live-dot"></span>
+      <span id="liveClock">Loading time...</span>
+      <button id="refreshBtn" type="button">Refresh Snapshot</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kpi-grid" id="kpiGrid">
+      <article class="kpi-card">
+        <p class="kpi-label">Top 3 Country Share</p>
+        <p class="kpi-value" data-kpi="top3">0%</p>
+        <p class="kpi-note">China + India + U.S.</p>
+      </article>
+      <article class="kpi-card">
+        <p class="kpi-label">Top 17 Combined Share</p>
+        <p class="kpi-value" data-kpi="top17">0%</p>
+        <p class="kpi-note">Across listed countries</p>
+      </article>
+      <article class="kpi-card">
+        <p class="kpi-label">Asia-Pacific Contribution</p>
+        <p class="kpi-value" data-kpi="apac">0%</p>
+        <p class="kpi-note">Largest regional engine</p>
+      </article>
+      <article class="kpi-card">
+        <p class="kpi-label">Countries Visualized</p>
+        <p class="kpi-value" data-kpi="count">0</p>
+        <p class="kpi-note">Top contributors in the post</p>
+      </article>
+    </section>
+
+    <section class="dashboard-grid">
+      <article class="panel">
+        <div class="panel-head">
+          <h2>Country Contribution Ranking</h2>
+          <button id="sortBtn" type="button">Sort: Highest Share</button>
+        </div>
+        <div class="bar-chart" id="barChart"></div>
+      </article>
+
+      <article class="panel panel-region">
+        <h2>Regional Contribution Split</h2>
+        <div class="donut-wrap">
+          <div class="donut" id="regionDonut"></div>
+          <ul class="legend" id="regionLegend"></ul>
+        </div>
+        <p class="small-note">
+          Note: “Other Regions” (7.6%) is inferred as the remainder to reach 100% from published regional figures in the article.
+        </p>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Detailed Country Table</h2>
+        <p id="updatedAt">Last updated: -</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Country</th>
+              <th>Share of Global Real GDP Growth (2026)</th>
+            </tr>
+          </thead>
+          <tbody id="countryTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="insights-grid">
+      <article class="insight">
+        <h3>Concentration Insight</h3>
+        <p id="insightConcentration"></p>
+      </article>
+      <article class="insight">
+        <h3>Regional Momentum</h3>
+        <p id="insightRegional"></p>
+      </article>
+      <article class="insight">
+        <h3>Watchpoint For LinkedIn Storytelling</h3>
+        <p id="insightStory"></p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    Source: Visual Capitalist article, “Who Is Powering Global Economic Growth In 2026?” and IMF World Economic Outlook (Oct 2025).
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
